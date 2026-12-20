@@ -5,6 +5,7 @@ import com.iglesia.ver1.escuela.asistenciaSeminario.dto.AsistenciaSeminarioRespo
 import com.iglesia.ver1.escuela.asistenciaSeminario.model.AsistenciaSeminario;
 import com.iglesia.ver1.escuela.asistenciaSeminario.service.AsistenciaSeminarioService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,6 +26,11 @@ public class AsistenciaSeminarioController {
     public AsistenciaSeminarioResponseDTO buscarAsistenciaSemianrioPorId (@PathVariable Integer id){
         return asistenciaSeminarioService.getAsistenciaSeminario(id)
                 .orElseThrow(()-> new RuntimeException("Asistencia a seminario no encontrada"));
+    }
+    @GetMapping("/buscarAsistenciaSeminario/estudiante/{idEstudiante}")
+    public ResponseEntity<List<AsistenciaSeminarioResponseDTO>> getAsistenciasPorEstudiante(
+            @PathVariable Long idEstudiante) {
+        return ResponseEntity.ok(asistenciaSeminarioService.getAsistenciasPorEstudiante(idEstudiante));
     }
     //------------------------------ACTUALIZAR
     @PostMapping("/actualizarAsistenciaSeminario/{id}")

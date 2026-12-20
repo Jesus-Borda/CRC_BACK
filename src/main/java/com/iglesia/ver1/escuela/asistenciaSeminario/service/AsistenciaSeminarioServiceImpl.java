@@ -55,6 +55,16 @@ public class AsistenciaSeminarioServiceImpl implements AsistenciaSeminarioServic
         return asistenciaSeminarioRepository.findById(id.longValue())
                 .map(asistenciaSeminario -> asistenciaSeminarioMapper.toDto(asistenciaSeminario));
     }
+
+    @Override
+    public List<AsistenciaSeminarioResponseDTO> getAsistenciasPorEstudiante(Long idEstudiante) {
+        return asistenciaSeminarioRepository.findByEstudiante_Id(idEstudiante)
+                .stream()
+                .map(asistenciaSeminarioMapper::toDto)
+                .toList();
+    }
+
+
     @Transactional
     @Override
     public List<AsistenciaSeminarioResponseDTO> listarAsistenciaSeminario() {
